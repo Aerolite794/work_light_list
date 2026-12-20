@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>轻待办 · UI 风格样图（5 选）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1F2329}
+body{zoom:1.5}
+.sheet{display:flex;flex-direction:column;gap:60px;padding:60px;align-items:flex-start;background:#1F2329}
+
+/* ---------- shared board layout ---------- */
+.board{width:1140px;display:flex;gap:40px;align-items:flex-start;padding:46px;border-radius:30px}
+.mock{display:flex;flex-direction:column;gap:14px;flex:0 0 340px}
+.cap{font-size:11px;letter-spacing:1px;opacity:.5;text-align:center}
+
+/* ---------- shared widget skeleton ---------- */
+.win{width:340px;height:470px;display:flex;flex-direction:column;overflow:hidden}
+.tb{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 9px}
+.tb .brand{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.5px}
+.tb .tag{font-size:8px;letter-spacing:1.4px;padding:1px 5px;border-radius:5px;font-weight:400}
+.tb .tools{display:flex;align-items:center;gap:7px;font-size:11px}
+.tb .tools span{padding:2px 5px;border-radius:6px}
+.tabs{height:42px;flex:0 0 42px;display:flex;align-items:center;gap:6px;padding:0 10px}
+.tab{font-size:12px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.tab b{font-weight:700;margin-left:3px}
+.new{margin-left:auto;font-size:12px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sortrow{height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px}
+.sel{padding:3px 8px;border-radius:7px}
+.list{flex:1;display:flex;flex-direction:column;gap:6px;padding:7px 11px;overflow:hidden}
+.item{display:flex;gap:9px;align-items:center;padding:7px 9px}
+.chk{width:15px;height:15px;flex:0 0 15px}
+.item .bd{flex:1;min-width:0}
+.item p{font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{display:block;font-size:10px;margin-top:3px;opacity:.72}
+.item small.warn{opacity:1}
+.hnd{font-size:12px;opacity:.42;letter-spacing:-1px}
+.foot{height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px}
+.foot .r{display:flex;gap:7px;align-items:center}
+.foot .r span{padding:3px 7px;border-radius:7px}
+
+/* ---------- shared panel ---------- */
+.panel{flex:1;display:flex;flex-direction:column;gap:17px;padding-top:4px;min-width:0}
+.no{font-size:11px;letter-spacing:3px;opacity:.55;font-weight:700}
+.name{font-size:33px;line-height:1.12;letter-spacing:.5px}
+.name span{font-size:13px;letter-spacing:0;opacity:.5;margin-left:8px;font-weight:400}
+.tagline{font-size:13px;line-height:1.75;opacity:.78;max-width:660px}
+.sec{font-size:10.5px;letter-spacing:2px;opacity:.5;font-weight:700}
+.swatches{display:flex;gap:9px}
+.sw{width:62px;height:62px;border-radius:15px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:8.5px;letter-spacing:.3px}
+.icons{display:flex;gap:16px;align-items:center}
+.icons svg{width:60px;height:60px;display:block}
+.appic{display:flex;align-items:center;gap:16px}
+.appic .big svg{width:112px;height:112px;display:block}
+.appic .small{display:flex;flex-direction:column;gap:9px}
+.appic .small svg{display:block}
+.appic .small em{font-size:9px;opacity:.5;font-style:normal}
+.notes{font-size:12.5px;line-height:1.95;opacity:.82;max-width:660px}
+.notes b{font-weight:700;opacity:1}
+
+/* ---------- single-board capture mode (?only=bN) ---------- */
+.single body{zoom:1}
+.single .sheet{padding:0;gap:0;display:block;background:transparent}
+.single .board{width:1140px;height:690px;margin:0;border-radius:0;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<!-- ================= 1. 糖果手账 ================= -->
+<section class="board s1" id="b1">
+  <div class="mock">
+    <div class="win">
+      <div class="tb">
+        <div class="brand"><span class="dot"></span>轻待办<span class="tag">DESK</span></div>
+        <div class="tools"><span class="pin">已置顶</span><span>设置</span><span>−</span><span class="x">×</span></div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">待办<b>5</b></span><span class="tab">完成日历</span><span class="tab">提醒<b>2</b></span>
+        <span class="new">+ 新建</span>
+      </div>
+      <div class="sortrow"><span class="sel">记录时间 ▾</span><span>拖动 ≡ 排序</span></div>
+      <div class="list">
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFF" stroke="#FF8DA9" stroke-width="2.4"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#FF8DA9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg><div class="bd"><p>提交季度项目复盘</p><small class="warn">2026-12-09 · 今天截止</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFF" stroke="#8FD9FF" stroke-width="2.4"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#8FD9FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg><div class="bd"><p>确认下周会议议程</p><small>2026-12-11 · 还剩 2 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFF" stroke="#9BE3B4" stroke-width="2.4"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#9BE3B4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg><div class="bd"><p>整理客户反馈与改进建议</p><small>记录于 2026-12-09 · 无截止日期</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFF" stroke="#FF6B6B" stroke-width="2.4"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#FF6B6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg><div class="bd"><p>完成预算审批</p><small class="warn">2026-12-08 · 逾期 1 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFF" stroke="#FFC46B" stroke-width="2.4"/><path d="M7.6 12.4l3 3 5.8-6.4" fill="none" stroke="#FFC46B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/></svg><div class="bd"><p>更新产品需求文档</p><small>2026-12-16 · 还剩 7 天</small></div><span class="hnd">≡</span></div>
+      </div>
+      <div class="foot"><span>本地保存</span><span class="r"><span>透明度 0%</span><span>导出</span><span>导入</span></span></div>
+    </div>
+    <div class="cap">窗口实尺寸 340 × 470</div>
+  </div>
+  <div class="panel">
+    <div class="no">STYLE 01</div>
+    <div class="name">糖果手账 <span>Candy Sticker</span></div>
+    <div class="tagline">把待办做成一本贴纸手账：奶油底、糖果渐变标题条，每条事项都是一张不同色的小贴纸。最多巴胺的一种，适合「一眼看上去就想点开」。</div>
+    <div class="sec">配色</div>
+    <div class="swatches">
+      <div class="sw" style="background:#FF6B8B;color:#fff">#FF6B8B</div>
+      <div class="sw" style="background:#FFB37A;color:#fff">#FFB37A</div>
+      <div class="sw" style="background:#8FD9FF;color:#fff">#8FD9FF</div>
+      <div class="sw" style="background:#9BE3B4;color:#fff">#9BE3B4</div>
+      <div class="sw" style="background:#FFF3E4;color:#8A7A85">#FFF3E4</div>
+      <div class="sw" style="background:#4A3B52;color:#fff">#4A3B52</div>
+    </div>
+    <div class="sec">卡通图标</div>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><rect x="4" y="24" width="18" height="16" rx="4" fill="#FF6B8B" transform="rotate(-14 13 32)"/><rect x="42" y="24" width="18" height="16" rx="4" fill="#FF6B8B" transform="rotate(14 51 32)"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#FF6B8B" stroke-width="3"/><path d="M26 20l-4-8M38 20l4-8" stroke="#FFC46B" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 8l7.6 15.6L56 26.2l-12 11.6 3 16.4L32 46.6l-15 7.6 3-16.4-12-11.6 16.4-2.6z" fill="#FFD86B" stroke="#FFA24B" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="30" r="1.9" fill="#8A5A2B"/><circle cx="38" cy="30" r="1.9" fill="#8A5A2B"/></svg>
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#FFB0C4"/><circle cx="14" cy="16" r="8" fill="#FFB0C4"/><circle cx="50" cy="16" r="8" fill="#FFB0C4"/><circle cx="25" cy="31" r="2.6" fill="#6B4757"/><circle cx="39" cy="31" r="2.6" fill="#6B4757"/><ellipse cx="32" cy="40" rx="4" ry="3" fill="#6B4757"/><circle cx="18" cy="40" r="3.6" fill="#FF7C9C" opacity=".6"/><circle cx="46" cy="40" r="3.6" fill="#FF7C9C" opacity=".6"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 6c9 0 13 8 13 17 0 12-6 20-13 20s-13-8-13-20C19 14 23 6 32 6z" fill="#9BE3B4" stroke="#5FCB8A" stroke-width="3"/><path d="M20 20c-6 2-9 8-8 14 5-1 9-5 11-9M44 20c6 2 9 8 8 14-5-1-9-5-11-9" fill="#C6F2D6" stroke="#5FCB8A" stroke-width="2.4"/><circle cx="27" cy="30" r="2.2" fill="#3F7A5A"/><circle cx="37" cy="30" r="2.2" fill="#3F7A5A"/></svg>
+    </div>
+    <div class="sec">打包程序图标</div>
+    <div class="appic">
+      <div class="big">
+        <svg viewBox="0 0 128 128"><defs><linearGradient id="s1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8DA9"/><stop offset=".55" stop-color="#FFB37A"/><stop offset="1" stop-color="#8FD9FF"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#s1g)"/><rect x="4" y="4" width="120" height="120" rx="30" fill="none" stroke="#fff" stroke-width="4" opacity=".65"/><path d="M36 66l17 17 39-42" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102" cy="28" r="7" fill="#fff" opacity=".9"/><circle cx="26" cy="104" r="5" fill="#fff" opacity=".75"/></svg>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 128 128" width="40" height="40"><defs><linearGradient id="s1s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8DA9"/><stop offset="1" stop-color="#8FD9FF"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#s1s)"/><path d="M36 66l17 17 39-42" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="22" height="22"><rect x="4" y="4" width="120" height="120" rx="30" fill="#FF6B8B"/><path d="M36 66l17 17 39-42" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="16" height="16"><rect x="4" y="4" width="120" height="120" rx="30" fill="#FF6B8B"/><path d="M36 66l17 17 39-42" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <em>托盘 / 任务栏小尺寸校验</em>
+      </div>
+    </div>
+    <div class="sec">说明</div>
+    <div class="notes"><b>多色来源：</b>四类语义色（今天截止 / 还剩 N 天 / 逾期 / 无日期）各用一种糖果色，一眼分辨轻重缓急。<br><b>落地：</b>标题条渐变、卡片圆角与贴纸图标用预生成 PNG 资源即可，按钮与文字仍为标准控件，不影响任何交互。</div>
+  </div>
+</section>
+
+<!-- ================= 2. 纸艺立体 ================= -->
+<section class="board s2" id="b2">
+  <div class="mock">
+    <div class="win">
+      <div class="tb">
+        <div class="brand"><span class="dot"></span>轻待办<span class="tag">DESK</span></div>
+        <div class="tools"><span class="pin">已置顶</span><span>设置</span><span>−</span><span>×</span></div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">待办<b>5</b></span><span class="tab">完成日历</span><span class="tab">提醒<b>2</b></span>
+        <span class="new">+ 新建</span>
+      </div>
+      <div class="sortrow"><span class="sel">记录时间 ▾</span><span>拖动 ≡ 排序</span></div>
+      <div class="list">
+        <div class="item tint"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6F0E2" stroke="#E4572E" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="#E4572E" opacity=".25"/></svg><div class="bd"><p>提交季度项目复盘</p><small class="warn">2026-12-09 · 今天截止</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6F0E2" stroke="#10564F" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="#10564F" opacity=".25"/></svg><div class="bd"><p>确认下周会议议程</p><small>2026-12-11 · 还剩 2 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6F0E2" stroke="#E3B505" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="#E3B505" opacity=".28"/></svg><div class="bd"><p>整理客户反馈与改进建议</p><small>记录于 2026-12-09 · 无截止日期</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6F0E2" stroke="#C4452A" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="#C4452A" opacity=".3"/></svg><div class="bd"><p>完成预算审批</p><small class="warn">2026-12-08 · 逾期 1 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F6F0E2" stroke="#1F7A6E" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="#1F7A6E" opacity=".25"/></svg><div class="bd"><p>更新产品需求文档</p><small>2026-12-16 · 还剩 7 天</small></div><span class="hnd">≡</span></div>
+      </div>
+      <div class="foot"><span>本地保存</span><span class="r"><span>透明度 0%</span><span>导出</span><span>导入</span></span></div>
+    </div>
+    <div class="cap">窗口实尺寸 340 × 470</div>
+  </div>
+  <div class="panel">
+    <div class="no">STYLE 02</div>
+    <div class="name">纸艺立体 <span>Paper Craft</span></div>
+    <div class="tagline">牛皮纸 + 硬阴影的剪纸层叠感：方正的纸片、折角、色卡标签，像一本摊在桌上的手作记事本。安静、耐看、不晃眼，适合长时间盯屏。</div>
+    <div class="sec">配色</div>
+    <div class="swatches">
+      <div class="sw" style="background:#10564F;color:#fff">#10564F</div>
+      <div class="sw" style="background:#E4572E;color:#fff">#E4572E</div>
+      <div class="sw" style="background:#E3B505;color:#4A3A05">#E3B505</div>
+      <div class="sw" style="background:#E8DCC8;color:#6B5C45">#E8DCC8</div>
+      <div class="sw" style="background:#F6F0E2;color:#7A6C55">#F6F0E2</div>
+      <div class="sw" style="background:#2B2B2B;color:#fff">#2B2B2B</div>
+    </div>
+    <div class="sec">卡通图标</div>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><path d="M6 26l44-16-14 46-9-17z" fill="#E4572E" stroke="#0E3F39" stroke-width="3" stroke-linejoin="round"/><path d="M27 39l23-29-32 12z" fill="#fff" stroke="#0E3F39" stroke-width="3" stroke-linejoin="round"/><path d="M27 39L18 56l4-15z" fill="#E3B505" stroke="#0E3F39" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M14 44c0-16 12-28 28-30-2 18-14 30-28 30z" fill="#3F7A5E" stroke="#0E3F39" stroke-width="3" stroke-linejoin="round"/><path d="M14 44c6-10 14-18 26-24" stroke="#0E3F39" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 44l-6 10" stroke="#0E3F39" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="#E3B505" stroke="#0E3F39" stroke-width="3"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6" stroke="#0E3F39" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 64 64"><rect x="8" y="30" width="14" height="20" fill="#C4452A" stroke="#0E3F39" stroke-width="3"/><rect x="24" y="18" width="14" height="32" fill="#E3B505" stroke="#0E3F39" stroke-width="3"/><rect x="40" y="26" width="14" height="24" fill="#1F7A6E" stroke="#0E3F39" stroke-width="3"/></svg>
+    </div>
+    <div class="sec">打包程序图标</div>
+    <div class="appic">
+      <div class="big">
+        <svg viewBox="0 0 128 128"><rect x="6" y="6" width="116" height="116" rx="18" fill="#E8DCC8" stroke="#2B2B2B" stroke-width="5"/><path d="M6 74h116v30a18 18 0 0 1-18 18H24a18 18 0 0 1-18-18z" fill="#10564F"/><path d="M30 58l38-26 30 20-38 26z" fill="#fff" stroke="#2B2B2B" stroke-width="5" stroke-linejoin="round"/><path d="M30 58l30 20 38-26-30-6z" fill="#E4572E" stroke="#2B2B2B" stroke-width="4" stroke-linejoin="round"/><path d="M22 96h26M22 108h16" stroke="#E8DCC8" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 128 128" width="40" height="40"><rect x="6" y="6" width="116" height="116" rx="18" fill="#10564F" stroke="#2B2B2B" stroke-width="6"/><path d="M28 66l40-28 32 22-40 28z" fill="#fff" stroke="#2B2B2B" stroke-width="7" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="22" height="22"><rect x="4" y="4" width="120" height="120" rx="20" fill="#E4572E"/><path d="M30 70l36-26 30 20-36 26z" fill="#fff"/></svg>
+        <svg viewBox="0 0 128 128" width="16" height="16"><rect x="4" y="4" width="120" height="120" rx="20" fill="#10564F"/><path d="M30 72l36-26 30 20-36 26z" fill="#fff"/></svg>
+        <em>托盘 / 任务栏小尺寸校验</em>
+      </div>
+    </div>
+    <div class="sec">说明</div>
+    <div class="notes"><b>多色来源：</b>橄榄绿主调，橙 / 芥黄 / 砖红做状态色，纸片底色与卡片白拉开层次。<br><b>落地：</b>硬阴影（无模糊）与折角用纯色块拼即可，无需特效，Tkinter 下渲染代价最小。</div>
+  </div>
+</section>
+
+<!-- ================= 3. 霓虹夜行 ================= -->
+<section class="board s3" id="b3">
+  <div class="mock">
+    <div class="win">
+      <div class="tb">
+        <div class="brand"><span class="dot"></span>轻待办<span class="tag">DESK</span></div>
+        <div class="tools"><span class="pin">已置顶</span><span>设置</span><span>−</span><span>×</span></div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">待办<b>5</b></span><span class="tab">完成日历</span><span class="tab">提醒<b>2</b></span>
+        <span class="new">+ 新建</span>
+      </div>
+      <div class="sortrow"><span class="sel">记录时间 ▾</span><span>拖动 ≡ 排序</span></div>
+      <div class="list">
+        <div class="item a1"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#39F5F0" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="#39F5F0" opacity=".55"/></svg><div class="bd"><p>提交季度项目复盘</p><small class="warn">2026-12-09 · 今天截止</small></div><span class="hnd">≡</span></div>
+        <div class="item a2"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#FF3DAE" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="#FF3DAE" opacity=".55"/></svg><div class="bd"><p>确认下周会议议程</p><small>2026-12-11 · 还剩 2 天</small></div><span class="hnd">≡</span></div>
+        <div class="item a3"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#C6FF3D" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="#C6FF3D" opacity=".55"/></svg><div class="bd"><p>整理客户反馈与改进建议</p><small>记录于 2026-12-09 · 无截止日期</small></div><span class="hnd">≡</span></div>
+        <div class="item a4"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#FF5C5C" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="#FF5C5C" opacity=".55"/></svg><div class="bd"><p>完成预算审批</p><small class="warn">2026-12-08 · 逾期 1 天</small></div><span class="hnd">≡</span></div>
+        <div class="item a5"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#8B5CFF" stroke-width="2.3"/><circle cx="12" cy="12" r="3" fill="#8B5CFF" opacity=".55"/></svg><div class="bd"><p>更新产品需求文档</p><small>2026-12-16 · 还剩 7 天</small></div><span class="hnd">≡</span></div>
+      </div>
+      <div class="foot"><span>本地保存</span><span class="r"><span>透明度 0%</span><span>导出</span><span>导入</span></span></div>
+    </div>
+    <div class="cap">窗口实尺寸 340 × 470</div>
+  </div>
+  <div class="panel">
+    <div class="no">STYLE 03</div>
+    <div class="name">霓虹夜行 <span>Neon Arcade</span></div>
+    <div class="tagline">深夜写代码 / 加班场景的街机风：深墨底 + 青、品红、荧光绿、紫四种霓虹，左缘光条做状态区分。越暗越好看，小窗口贴边挂着也不打扰人。</div>
+    <div class="sec">配色</div>
+    <div class="swatches">
+      <div class="sw" style="background:#39F5F0;color:#062222">#39F5F0</div>
+      <div class="sw" style="background:#FF3DAE;color:#fff">#FF3DAE</div>
+      <div class="sw" style="background:#C6FF3D;color:#1D2A05">#C6FF3D</div>
+      <div class="sw" style="background:#8B5CFF;color:#fff">#8B5CFF</div>
+      <div class="sw" style="background:#141B2E;color:#8FA3C8">#141B2E</div>
+      <div class="sw" style="background:#0B0F1A;color:#7E90B0">#0B0F1A</div>
+    </div>
+    <div class="sec">卡通图标</div>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><path d="M8 34c0-10 8-18 18-22l6-8 6 8c10 4 18 12 18 22v14H8z" fill="#101A2E" stroke="#39F5F0" stroke-width="3"/><rect x="20" y="30" width="7" height="7" fill="#39F5F0"/><rect x="37" y="30" width="7" height="7" fill="#39F5F0"/><rect x="26" y="42" width="12" height="5" fill="#FF3DAE"/><rect x="6" y="50" width="52" height="6" rx="3" fill="#C6FF3D" opacity=".8"/></svg>
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#101A2E" stroke="#FF3DAE" stroke-width="3"/><path d="M22 22l6 6M42 22l-6 6M20 40c6 8 18 8 24 0" fill="none" stroke="#FF3DAE" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L5 25l16-2z" fill="#101A2E" stroke="#C6FF3D" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="31" r="4" fill="#C6FF3D"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 50V26M22 12h20v8H22z" stroke="#8B5CFF" stroke-width="3" fill="none"/><path d="M22 20c0 10 20 10 20 0v10c0 10-20 10-20 0z" fill="#101A2E" stroke="#8B5CFF" stroke-width="3"/><circle cx="32" cy="56" r="4" fill="#8B5CFF"/></svg>
+    </div>
+    <div class="sec">打包程序图标</div>
+    <div class="appic">
+      <div class="big">
+        <svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0B0F1A" stroke="#39F5F0" stroke-width="4"/><path d="M40 44h48M40 56h48M40 68h30" stroke="#FF3DAE" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M34 88l16 18 44-46" fill="none" stroke="#39F5F0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 108h88" stroke="#C6FF3D" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 128 128" width="40" height="40"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0B0F1A" stroke="#39F5F0" stroke-width="5"/><path d="M34 88l16 18 44-46" fill="none" stroke="#39F5F0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="22" height="22"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0B0F1A"/><path d="M34 88l16 18 44-46" fill="none" stroke="#39F5F0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="16" height="16"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0B0F1A"/><path d="M34 88l16 18 44-46" fill="none" stroke="#C6FF3D" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <em>托盘 / 任务栏小尺寸校验</em>
+      </div>
+    </div>
+    <div class="sec">说明</div>
+    <div class="notes"><b>多色来源：</b>四种霓虹按状态固定分配，深底上色相极易区分，远看就知道哪条最急。<br><b>落地：</b>外发光用预先合成的 PNG 边框资源模拟（Tkinter 无模糊），小尺寸下用纯色描边替代。</div>
+  </div>
+</section>
+
+<!-- ================= 4. 森林手记 ================= -->
+<section class="board s4" id="b4">
+  <div class="mock">
+    <div class="win">
+      <div class="tb">
+        <div class="brand"><span class="dot"></span>轻待办<span class="tag">DESK</span></div>
+        <div class="tools"><span class="pin">已置顶</span><span>设置</span><span>−</span><span>×</span></div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">待办<b>5</b></span><span class="tab">完成日历</span><span class="tab">提醒<b>2</b></span>
+        <span class="new">+ 新建</span>
+      </div>
+      <div class="sortrow"><span class="sel">记录时间 ▾</span><span>拖动 ≡ 排序</span></div>
+      <div class="list">
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF6" stroke="#C4703E" stroke-width="2.3"/><path d="M6.8 12.4l3.4 3.4 7-7.6" fill="none" stroke="#C4703E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></svg><div class="bd"><p>提交季度项目复盘</p><small class="warn">2026-12-09 · 今天截止</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF6" stroke="#4F7F62" stroke-width="2.3"/><path d="M6.8 12.4l3.4 3.4 7-7.6" fill="none" stroke="#4F7F62" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></svg><div class="bd"><p>确认下周会议议程</p><small>2026-12-11 · 还剩 2 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF6" stroke="#D9A62E" stroke-width="2.3"/><path d="M6.8 12.4l3.4 3.4 7-7.6" fill="none" stroke="#D9A62E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></svg><div class="bd"><p>整理客户反馈与改进建议</p><small>记录于 2026-12-09 · 无截止日期</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF6" stroke="#B14A34" stroke-width="2.3"/><path d="M6.8 12.4l3.4 3.4 7-7.6" fill="none" stroke="#B14A34" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></svg><div class="bd"><p>完成预算审批</p><small class="warn">2026-12-08 · 逾期 1 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FFFDF6" stroke="#2F4F3E" stroke-width="2.3"/><path d="M6.8 12.4l3.4 3.4 7-7.6" fill="none" stroke="#2F4F3E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></svg><div class="bd"><p>更新产品需求文档</p><small>2026-12-16 · 还剩 7 天</small></div><span class="hnd">≡</span></div>
+      </div>
+      <div class="foot"><span>本地保存</span><span class="r"><span>透明度 0%</span><span>导出</span><span>导入</span></span></div>
+    </div>
+    <div class="cap">窗口实尺寸 340 × 470</div>
+  </div>
+  <div class="panel">
+    <div class="no">STYLE 04</div>
+    <div class="name">森林手记 <span>Forest Journal</span></div>
+    <div class="tagline">纸感手写笔记：松绿 + 陶土 + 芥黄，细双线边框与植物角饰，复选框是手绘方框。沉静、有呼吸感，适合把它当成一张贴在屏幕角的便签。</div>
+    <div class="sec">配色</div>
+    <div class="swatches">
+      <div class="sw" style="background:#2F4F3E;color:#F6F1E4">#2F4F3E</div>
+      <div class="sw" style="background:#C4703E;color:#fff">#C4703E</div>
+      <div class="sw" style="background:#D9A62E;color:#4A3A05">#D9A62E</div>
+      <div class="sw" style="background:#7FA86F;color:#fff">#7FA86F</div>
+      <div class="sw" style="background:#F6F1E4;color:#7A6C55">#F6F1E4</div>
+      <div class="sw" style="background:#3A3226;color:#F6F1E4">#3A3226</div>
+    </div>
+    <div class="sec">卡通图标</div>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><path d="M32 22c4-8 12-12 20-12-2 10-8 16-16 18" fill="#7FA86F" stroke="#2F4F3E" stroke-width="3" stroke-linejoin="round"/><path d="M32 22c-4-6-11-9-18-9 1 9 7 14 14 16" fill="#A8C99A" stroke="#2F4F3E" stroke-width="3" stroke-linejoin="round"/><path d="M32 22v14" stroke="#2F4F3E" stroke-width="3" stroke-linecap="round"/><path d="M18 36h28l-4 20H22z" fill="#C4703E" stroke="#2F4F3E" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 10c10 0 16 8 16 18 0 12-8 22-16 26-8-4-16-14-16-26 0-10 6-18 16-18z" fill="#C4703E" stroke="#3A3226" stroke-width="3" stroke-linejoin="round"/><path d="M32 10c3 6 3 12 0 16-3-4-3-10 0-16z" fill="#E5A97C"/><rect x="28" y="6" width="8" height="6" rx="3" fill="#2F4F3E"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M10 32c0-12 10-22 22-22s22 10 22 22z" fill="#C4452A" stroke="#3A3226" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="24" r="3.4" fill="#F6F1E4" opacity=".85"/><circle cx="34" cy="18" r="2.8" fill="#F6F1E4" opacity=".85"/><rect x="26" y="32" width="12" height="20" rx="4" fill="#F6E3C8" stroke="#3A3226" stroke-width="3"/><circle cx="24" cy="36" r="1.8" fill="#3A3226"/><circle cx="40" cy="36" r="1.8" fill="#3A3226"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M8 52c10-6 14-16 14-26M20 52c8-4 12-14 12-24M32 52c6-4 8-12 8-20" stroke="#4F7F62" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 26c-2-6-8-9-14-8 2 6 8 9 14 8zM34 28c0-6-5-10-11-10 1 6 5 10 11 10z" fill="#7FA86F"/></svg>
+    </div>
+    <div class="sec">打包程序图标</div>
+    <div class="appic">
+      <div class="big">
+        <svg viewBox="0 0 128 128"><rect x="6" y="6" width="116" height="116" rx="24" fill="#F6F1E4" stroke="#2F4F3E" stroke-width="5"/><rect x="14" y="14" width="100" height="100" rx="18" fill="none" stroke="#7FA86F" stroke-width="2"/><circle cx="92" cy="34" r="13" fill="#D9A62E"/><path d="M64 40c8 0 13 7 13 15 0 10-6 19-13 23-7-4-13-13-13-23 0-8 5-15 13-15z" fill="#7FA86F" stroke="#2F4F3E" stroke-width="4" stroke-linejoin="round"/><path d="M64 78v16" stroke="#2F4F3E" stroke-width="4" stroke-linecap="round"/><path d="M50 92c8-5 20-5 28 0" stroke="#C4703E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M64 78c0-12 6-20 16-24 0 12-6 20-16 24z" fill="#A8C99A" stroke="#2F4F3E" stroke-width="3"/></svg>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 128 128" width="40" height="40"><rect x="6" y="6" width="116" height="116" rx="24" fill="#2F4F3E"/><path d="M64 32c9 0 14 8 14 16 0 11-7 20-14 24-7-4-14-13-14-24 0-8 5-16 14-16z" fill="#A8C99A"/><circle cx="94" cy="34" r="11" fill="#D9A62E"/></svg>
+        <svg viewBox="0 0 128 128" width="22" height="22"><rect x="4" y="4" width="120" height="120" rx="26" fill="#2F4F3E"/><path d="M64 28c10 0 16 9 16 18 0 12-8 22-16 27-8-5-16-15-16-27 0-9 6-18 16-18z" fill="#F6F1E4"/></svg>
+        <svg viewBox="0 0 128 128" width="16" height="16"><rect x="4" y="4" width="120" height="120" rx="26" fill="#C4703E"/><path d="M64 28c10 0 16 9 16 18 0 12-8 22-16 27-8-5-16-15-16-27 0-9 6-18 16-18z" fill="#F6F1E4"/></svg>
+        <em>托盘 / 任务栏小尺寸校验</em>
+      </div>
+    </div>
+    <div class="sec">说明</div>
+    <div class="notes"><b>多色来源：</b>松绿 / 陶土 / 芥黄 / 苔绿四色循环用于状态与角饰，纸质底把颜色压住不喧哗。<br><b>落地：</b>双线边框与植物角饰做成 1 张角部 PNG 叠加，正文区域仍是纯色 + 文字控件。</div>
+  </div>
+</section>
+
+<!-- ================= 5. 果蔬小铺 ================= -->
+<section class="board s5" id="b5">
+  <div class="mock">
+    <div class="win">
+      <div class="tb">
+        <div class="brand"><span class="dot"></span>轻待办<span class="tag">DESK</span></div>
+        <div class="tools"><span class="pin">已置顶</span><span>设置</span><span>−</span><span>×</span></div>
+      </div>
+      <div class="tabs">
+        <span class="tab on">待办<b>5</b></span><span class="tab">完成日历</span><span class="tab">提醒<b>2</b></span>
+        <span class="new">+ 新建</span>
+      </div>
+      <div class="sortrow"><span class="sel">记录时间 ▾</span><span>拖动 ≡ 排序</span></div>
+      <div class="list">
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#FFF9F0" stroke="#E63946" stroke-width="2.6"/></svg><div class="bd"><p>提交季度项目复盘</p><small class="warn">2026-12-09 · 今天截止</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#FFF9F0" stroke="#F77F00" stroke-width="2.6"/></svg><div class="bd"><p>确认下周会议议程</p><small>2026-12-11 · 还剩 2 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#FFF9F0" stroke="#2A9D8F" stroke-width="2.6"/></svg><div class="bd"><p>整理客户反馈与改进建议</p><small>记录于 2026-12-09 · 无截止日期</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#FFF9F0" stroke="#C1121F" stroke-width="2.6"/></svg><div class="bd"><p>完成预算审批</p><small class="warn">2026-12-08 · 逾期 1 天</small></div><span class="hnd">≡</span></div>
+        <div class="item"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" fill="#FFF9F0" stroke="#FFD23F" stroke-width="2.6"/></svg><div class="bd"><p>更新产品需求文档</p><small>2026-12-16 · 还剩 7 天</small></div><span class="hnd">≡</span></div>
+      </div>
+      <div class="foot"><span>本地保存</span><span class="r"><span>透明度 0%</span><span>导出</span><span>导入</span></span></div>
+    </div>
+    <div class="cap">窗口实尺寸 340 × 470</div>
+  </div>
+  <div class="panel">
+    <div class="no">STYLE 05</div>
+    <div class="name">果蔬小铺 <span>Market Fresh</span></div>
+    <div class="tagline">粗描边贴纸 + 高饱和果蔬色：番茄红、橙、柚黄、叶绿，按钮像一块块价签。最「鲜活」的一种，卡通感最强，配一整套水果吉祥物就很有辨识度。</div>
+    <div class="sec">配色</div>
+    <div class="swatches">
+      <div class="sw" style="background:#E63946;color:#fff">#E63946</div>
+      <div class="sw" style="background:#F77F00;color:#fff">#F77F00</div>
+      <div class="sw" style="background:#FFD23F;color:#4A3605">#FFD23F</div>
+      <div class="sw" style="background:#2A9D8F;color:#fff">#2A9D8F</div>
+      <div class="sw" style="background:#FFF9F0;color:#8A7A66">#FFF9F0</div>
+      <div class="sw" style="background:#2B2118;color:#FFF9F0">#2B2118</div>
+    </div>
+    <div class="sec">卡通图标</div>
+    <div class="icons">
+      <svg viewBox="0 0 64 64"><path d="M6 40a26 26 0 0 1 52 0z" fill="#E63946" stroke="#2B2118" stroke-width="3.4" stroke-linejoin="round"/><path d="M6 40h52v6a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#7FC8A9" stroke="#2B2118" stroke-width="3.4"/><circle cx="22" cy="32" r="2.6" fill="#2B2118"/><circle cx="38" cy="30" r="2.6" fill="#2B2118"/><circle cx="30" cy="37" r="2.6" fill="#2B2118"/></svg>
+      <svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="22" ry="17" fill="#FFD23F" stroke="#2B2118" stroke-width="3.4"/><path d="M10 36h44M32 19v34M18 22c-3 4-5 8-5 13M46 22c3 4 5 8 5 13" stroke="#2B2118" stroke-width="2.6" fill="none"/><path d="M32 19c0-6 4-9 9-9-1 6-4 9-9 9z" fill="#2A9D8F" stroke="#2B2118" stroke-width="3"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M14 20h36c4 0 6 3 6 7v18c0 4-2 7-6 7H14c-4 0-6-3-6-7V27c0-4 2-7 6-7z" fill="#2A9D8F" stroke="#2B2118" stroke-width="3.4"/><path d="M32 52V30" stroke="#2B2118" stroke-width="3"/><circle cx="34" cy="34" r="6.5" fill="#C98B5B" stroke="#2B2118" stroke-width="2.6"/><path d="M20 30c0 6 5 10 12 10" stroke="#2B2118" stroke-width="2.6" fill="none" opacity=".45"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M40 8c4 10 2 22-6 30-8 8-20 10-30 6 4-12 12-22 22-30" fill="#E63946" stroke="#2B2118" stroke-width="3.4" stroke-linejoin="round"/><path d="M36 16c-6 8-16 18-26 24" stroke="#2B2118" stroke-width="2.6" fill="none"/></svg>
+    </div>
+    <div class="sec">打包程序图标</div>
+    <div class="appic">
+      <div class="big">
+        <svg viewBox="0 0 128 128"><rect x="6" y="6" width="116" height="116" rx="30" fill="#E63946" stroke="#2B2118" stroke-width="6"/><path d="M24 74a40 40 0 0 1 80 0z" fill="#FFD23F" stroke="#2B2118" stroke-width="6" stroke-linejoin="round"/><path d="M24 74h80v12a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="#2A9D8F" stroke="#2B2118" stroke-width="6"/><circle cx="48" cy="58" r="4.6" fill="#2B2118"/><circle cx="80" cy="56" r="4.6" fill="#2B2118"/><circle cx="64" cy="68" r="4.6" fill="#2B2118"/><path d="M52 40c-6 6-9 14-10 22M78 38c5 6 8 14 9 22" stroke="#2B2118" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="small">
+        <svg viewBox="0 0 128 128" width="40" height="40"><rect x="6" y="6" width="116" height="116" rx="30" fill="#E63946" stroke="#2B2118" stroke-width="7"/><path d="M26 78a38 38 0 0 1 76 0z" fill="#FFD23F" stroke="#2B2118" stroke-width="7" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 128 128" width="22" height="22"><rect x="4" y="4" width="120" height="120" rx="30" fill="#FFF9F0" stroke="#2B2118" stroke-width="7"/><path d="M26 80a38 38 0 0 1 76 0z" fill="#E63946"/></svg>
+        <svg viewBox="0 0 128 128" width="16" height="16"><rect x="4" y="4" width="120" height="120" rx="30" fill="#E63946"/><path d="M26 80a38 38 0 0 1 76 0z" fill="#FFD23F"/></svg>
+        <em>托盘 / 任务栏小尺寸校验</em>
+      </div>
+    </div>
+    <div class="sec">说明</div>
+    <div class="notes"><b>多色来源：</b>番茄红 / 橙 / 柚黄 / 叶绿 / 深青直接对应五类状态与四个标签页，色彩即导航。<br><b>落地：</b>粗描边靠 PNG 圆角卡片直接烧进描边；按钮与文字仍是标准控件，点击区域和现有布局完全一致。</div>
+  </div>
+</section>
+
+</div>
+
+<style>
+/* ================= 1. 糖果手账 ================= */
+.s1{background:linear-gradient(135deg,#FFF3E4 0%,#FFE6F0 52%,#E7F5FF 100%);font-family:"YouYuan","幼圆","Microsoft YaHei UI",sans-serif;color:#4A3B52}
+.s1 .win{background:#FFFDFA;border:2px solid #FFD3E0;border-radius:22px;box-shadow:0 0 0 7px rgba(255,255,255,.9),0 16px 30px rgba(255,107,139,.22)}
+.s1 .tb{background:linear-gradient(90deg,#FF8DA9,#FFB37A 52%,#8FD9FF);border-radius:19px 19px 0 0;color:#fff}
+.s1 .tag{background:rgba(255,255,255,.32)}
+.s1 .tools span:hover{background:rgba(255,255,255,.3)}
+.s1 .dot{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #FF6B8B}
+.s1 .tab{background:#FFF0F5;color:#C2637E;font-weight:700}
+.s1 .tab.on{background:#FF6B8B;color:#fff;box-shadow:0 3px 0 #E4547A}
+.s1 .new{background:#FFD86B;color:#7A5410;font-weight:700;box-shadow:0 3px 0 #E9B93F}
+.s1 .sortrow{color:#A88CA0}
+.s1 .sel{background:#FFF0F5;color:#C2637E}
+.s1 .item{background:#FFF;border-radius:13px;box-shadow:0 2px 0 rgba(255,107,139,.16)}
+.s1 .item:nth-child(1){background:#FFF4F7}
+.s1 .item:nth-child(2){background:#F2FAFF}
+.s1 .item:nth-child(3){background:#F3FDF6}
+.s1 .item:nth-child(4){background:#FFF5F2}
+.s1 .item:nth-child(5){background:#FFFBEF}
+.s1 .item small{color:#8A7A85}
+.s1 .item small.warn{color:#FF5C7A;font-weight:700}
+.s1 .foot{background:#FFF6FA;border-radius:0 0 20px 20px;color:#A88CA0}
+.s1 .foot .r span{background:#FFF}
+.s1 .name{color:#4A3B52;font-weight:700}
+.s1 .sw{border:2px solid rgba(255,255,255,.85)}
+
+/* ================= 2. 纸艺立体 ================= */
+.s2{background:#DCD2BC;font-family:"Microsoft YaHei UI","微软雅黑",sans-serif;color:#2B2B2B}
+.s2 .win{background:#F6F0E2;border:3px solid #2B2B2B;border-radius:6px;box-shadow:8px 8px 0 #C2B49A}
+.s2 .tb{background:#10564F;color:#F6F0E2}
+.s2 .tag{background:#E3B505;color:#3A2C05}
+.s2 .tools span:hover{background:rgba(255,255,255,.16)}
+.s2 .dot{width:11px;height:11px;background:#E4572E;border:2px solid #F6F0E2}
+.s2 .tabs{background:#EFE6D2;border-bottom:2px solid #D7C9AF}
+.s2 .tab{background:#F6F0E2;color:#5C5140;border:2px solid #D7C9AF;border-radius:5px;font-weight:700}
+.s2 .tab.on{background:#E4572E;color:#F6F0E2;border-color:#2B2B2B}
+.s2 .new{background:#E3B505;color:#3A2C05;border:2px solid #2B2B2B;border-radius:5px;font-weight:700;box-shadow:3px 3px 0 #2B2B2B}
+.s2 .sortrow{color:#7A6C55;background:#EFE6D2}
+.s2 .sel{background:#F6F0E2;border:2px solid #D7C9AF;border-radius:5px;color:#5C5140}
+.s2 .item{background:#FFFDF6;border:2px solid #D7C9AF;border-radius:4px;box-shadow:3px 3px 0 #E1D6C0}
+.s2 .item.tint{background:#FFF4E2;border-color:#E4572E}
+.s2 .item small{color:#7A6C55}
+.s2 .item small.warn{color:#C4452A;font-weight:700}
+.s2 .foot{background:#10564F;color:#E8DCC8;border-radius:0 0 3px 3px}
+.s2 .foot .r span{background:rgba(255,255,255,.12)}
+.s2 .name{color:#0E3F39;font-weight:800}
+
+/* ================= 3. 霓虹夜行 ================= */
+.s3{background:radial-gradient(900px 520px at 18% 0%,#1B2544 0%,#0B0F1A 62%);font-family:"SimHei","黑体","Microsoft YaHei UI",sans-serif;color:#D9E6FF}
+.s3 .win{background:#0F1626;border:1px solid #39F5F0;border-radius:14px;box-shadow:0 0 0 1px rgba(57,245,240,.25),0 0 26px rgba(57,245,240,.28),0 18px 34px rgba(0,0,0,.6)}
+.s3 .tb{background:#080C16;border-radius:13px 13px 0 0;border-bottom:1px solid rgba(57,245,240,.35);color:#39F5F0}
+.s3 .tag{background:rgba(57,245,240,.14);color:#39F5F0}
+.s3 .tools{color:#8FA3C8}
+.s3 .tools span:hover{background:rgba(255,61,174,.18);color:#FF3DAE}
+.s3 .dot{width:10px;height:10px;border-radius:2px;background:#39F5F0;box-shadow:0 0 9px #39F5F0}
+.s3 .tab{background:rgba(57,245,240,.07);color:#7E9CC0;border:1px solid rgba(57,245,240,.28)}
+.s3 .tab.on{background:rgba(57,245,240,.16);color:#39F5F0;border-color:#39F5F0;box-shadow:0 0 12px rgba(57,245,240,.45)}
+.s3 .new{background:rgba(198,255,61,.14);color:#C6FF3D;border:1px solid #C6FF3D;font-weight:700}
+.s3 .sortrow{color:#6E86A8;border-bottom:1px solid rgba(143,163,200,.16)}
+.s3 .sel{background:rgba(139,92,255,.18);color:#B79CFF;border:1px solid rgba(139,92,255,.6)}
+.s3 .item{background:#111A2C;border-radius:8px;border-left:4px solid #39F5F0}
+.s3 .item.a1{border-left-color:#39F5F0}
+.s3 .item.a2{border-left-color:#FF3DAE}
+.s3 .item.a3{border-left-color:#C6FF3D;background:#0E1724}
+.s3 .item.a4{border-left-color:#FF5C5C}
+.s3 .item.a5{border-left-color:#8B5CFF;background:#0E1526}
+.s3 .item p{color:#E8F1FF}
+.s3 .item small{color:#7E90B0}
+.s3 .item small.warn{color:#FF3DAE;font-weight:700}
+.s3 .foot{background:#080C16;color:#6E86A8;border-radius:0 0 13px 13px;border-top:1px solid rgba(57,245,240,.28)}
+.s3 .foot .r span{background:rgba(57,245,240,.09);color:#39F5F0}
+.s3 .name{color:#EAF3FF;font-weight:800;text-shadow:0 0 18px rgba(57,245,240,.55)}
+.s3 .no{color:#39F5F0}
+.s3 .tagline{color:#A9BCD6}
+.s3 .notes{color:#96A9C6}
+
+/* ================= 4. 森林手记 ================= */
+.s4{background:#EFE7D5;font-family:"KaiTi","楷体","Microsoft YaHei UI",serif;color:#3A3226}
+.s4 .win{background:#FFFDF6;border:1px solid #C9BC9E;border-radius:9px;box-shadow:0 0 0 3px #FFFDF6,0 0 0 4px #C9BC9E,0 14px 26px rgba(58,50,38,.18)}
+.s4 .tb{background:#2F4F3E;color:#F6F1E4;border-radius:8px 8px 0 0}
+.s4 .tag{background:rgba(217,166,46,.9);color:#3A2C05}
+.s4 .tools span:hover{background:rgba(255,255,255,.14)}
+.s4 .dot{width:10px;height:10px;border-radius:50%;background:#D9A62E;box-shadow:inset 0 0 0 2px #F6F1E4}
+.s4 .tabs{border-bottom:1px dashed #D9CDB3;background:#FBF6E9}
+.s4 .tab{color:#6E6047;border-radius:3px;font-size:12.5px}
+.s4 .tab.on{color:#B14A34;font-weight:700;box-shadow:inset 0 -2.5px 0 #C4703E}
+.s4 .new{background:#C4703E;color:#FFFDF6;font-weight:700}
+.s4 .sortrow{color:#847753}
+.s4 .sel{background:#F2EAD7;border:1px solid #D9CDB3;color:#5F5340}
+.s4 .item{background:#FFFDF6;border-bottom:1px dashed #E3D9C1;border-radius:0;padding-left:6px}
+.s4 .item:nth-child(even){background:#FFFBF1}
+.s4 .item small{color:#847753}
+.s4 .item small.warn{color:#B14A34;font-weight:700}
+.s4 .foot{background:#F2EAD7;color:#6E6047;border-radius:0 0 8px 8px;border-top:1px dashed #D9CDB3}
+.s4 .foot .r span{background:#FFFDF6}
+.s4 .name{color:#2F4F3E;font-weight:700}
+.s4 .sw{border:1px solid #C9BC9E}
+
+/* ================= 5. 果蔬小铺 ================= */
+.s5{background:repeating-linear-gradient(135deg,#FFF4E2 0 22px,#FFEBD2 22px 44px);font-family:"Microsoft YaHei UI","微软雅黑",sans-serif;color:#2B2118}
+.s5 .win{background:#FFF9F0;border:3px solid #2B2118;border-radius:24px;box-shadow:7px 7px 0 rgba(43,33,24,.85)}
+.s5 .tb{background:#E63946;color:#FFF9F0;border-bottom:3px solid #2B2118;border-radius:21px 21px 0 0}
+.s5 .tag{background:#FFD23F;color:#4A3605}
+.s5 .tools span{border:1.5px solid rgba(255,249,240,.55)}
+.s5 .tools span:hover{background:#FFD23F;color:#4A3605;border-color:#2B2118}
+.s5 .dot{width:12px;height:12px;border-radius:50%;background:#FFD23F;border:2px solid #2B2118}
+.s5 .tab{background:#FFF9F0;color:#2B2118;border:2px solid #2B2118;font-size:11.5px;font-weight:700;padding:4px 10px}
+.s5 .tab.on{background:#2A9D8F;color:#FFF9F0;box-shadow:2px 2px 0 #2B2118}
+.s5 .tab:nth-child(2){background:#FFD23F}
+.s5 .tab:nth-child(3){background:#F77F00;color:#FFF9F0}
+.s5 .new{background:#2B2118;color:#FFF9F0;font-weight:700;box-shadow:2px 2px 0 #E63946}
+.s5 .sortrow{color:#8A7A66;background:#FFF3E4;border-bottom:2px solid #2B2118}
+.s5 .sel{background:#FFF9F0;border:2px solid #2B2118;color:#2B2118;font-weight:700}
+.s5 .item{background:#FFF9F0;border:2px solid #2B2118;border-radius:14px}
+.s5 .item:nth-child(1){background:#FFEDE9}
+.s5 .item:nth-child(2){background:#FFF6E0}
+.s5 .item:nth-child(3){background:#EAF7F4}
+.s5 .item:nth-child(4){background:#FFE8E6}
+.s5 .item:nth-child(5){background:#FFFBE6}
+.s5 .item small{color:#7A6A57}
+.s5 .item small.warn{color:#C1121F;font-weight:700}
+.s5 .foot{background:#2B2118;color:#FFF9F0;border-radius:0 0 21px 21px}
+.s5 .foot .r span{background:rgba(255,249,240,.14)}
+.s5 .name{color:#2B2118;font-weight:400;letter-spacing:1px}
+.s5 .sw{border:2.5px solid #2B2118}
+.s5 .notes,.s5 .tagline{font-family:"Microsoft YaHei UI","微软雅黑",sans-serif}
+.s5 .name,.s5 .name span,.s5 .tb .brand{font-family:"STHupo","华文琥珀","Microsoft YaHei UI",sans-serif}
+</style>
+<script>
+// ?only=bN renders a single board at natural size so it can be captured headlessly.
+(function () {
+  var m = location.search.match(/only=(b\d)/);
+  if (!m) return;
+  document.documentElement.className = "single";
+  document.querySelectorAll(".board").forEach(function (board) {
+    if (board.id !== m[1]) board.remove();
+  });
+  var box = document.querySelector(".board").getBoundingClientRect();
+  document.title = Math.ceil(box.width) + "x" + Math.ceil(box.height);
+})();
+</script>
+</body></html>

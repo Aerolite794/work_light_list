@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# PyInstaller build products
+*.exe
+*.spec
+build/
+dist/
+
+# Local runtime log
+debug.log
+
+# Trae workspace scratch
+.screenshots/
+.trae-html-share-packages/
